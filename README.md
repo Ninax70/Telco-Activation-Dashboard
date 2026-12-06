@@ -73,4 +73,4 @@ python src/build_dashboard.py --data data --out dashboard/telco_activation_dashb
 ## Tools
 Python (pandas, NumPy, statsmodels, scikit-learn, matplotlib), Tableau, HTML/CSS/JavaScript.
 
-Tableau Public: _add link here_
+Tableau Public: _[Telco Activation Executive Dashboard](https://public.tableau.com/app/profile/hadi.baskoro/viz/TelcoActivationExecutiveDashboard/TelcoActivationExecutiveDashboard)_
