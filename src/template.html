@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Telco Activation Executive Dashboard</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f7f6f2;--card:#fff;--head:#f1efea;--text:#2b2b2b;--muted:#6b6b6b;--title:#1f3a6e;--grid:#e3e1db;
+--blue:#8ec0ee;--dblue:#4e79a7;--navy:#1a3f8f;--orange:#f5922f;--gold:#f2c14e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191d;--card:#22252b;--head:#2a2e35;--text:#e8e8e8;--muted:#a0a4ab;--title:#a9c4f2;--grid:#3a3f47;--blue:#6aa5dc;--dblue:#5f8fc0}}
+:root[data-theme="dark"]{--bg:#17191d;--card:#22252b;--head:#2a2e35;--text:#e8e8e8;--muted:#a0a4ab;--title:#a9c4f2;--grid:#3a3f47;--blue:#6aa5dc;--dblue:#5f8fc0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.3 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;padding:12px 16px 24px}
+h1{margin:4px 0 12px;text-align:center;color:var(--title);font-size:clamp(20px,3.2vw,34px);letter-spacing:.5px}
+.grid{display:grid;gap:10px;max-width:1500px;margin:0 auto}
+.kpis{grid-template-columns:repeat(5,1fr)}
+.r2{grid-template-columns:1.1fr 1.1fr 1.2fr;margin-top:10px}
+.r3{grid-template-columns:.9fr 1.8fr 1.8fr;margin-top:10px}
+.r4{grid-template-columns:1.2fr 1.1fr 1.1fr;margin-top:10px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.r2,.r3,.r4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--grid);min-width:0;overflow:hidden}
+.card h2{margin:0;padding:8px 10px;background:var(--head);font-weight:400;font-size:clamp(15px,1.5vw,20px);color:var(--title)}
+.card .b{padding:8px 10px 10px;overflow-x:auto}
+.kpi .v{text-align:center;font-size:clamp(28px,3.4vw,46px);padding:14px 0 10px;font-weight:400}
+.hb{display:grid;grid-template-columns:minmax(80px,max-content) 1fr;gap:5px 8px;align-items:center;font-size:13px}
+.hb .l{color:var(--muted);text-align:right;white-space:nowrap}
+.hb .t{position:relative;height:22px;display:flex;align-items:center}
+.hb .bar{height:100%;min-width:1px}
+.hb .n{margin-left:6px;white-space:nowrap}
+.ref{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed var(--gold)}
+.vb{display:flex;align-items:flex-end;gap:6px;height:230px;border-bottom:1px solid var(--grid);padding-top:6px}
+.vb .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.vb .bar{width:100%;background:var(--blue)}
+.vb .n{font-size:11px;text-align:center;margin-bottom:2px;line-height:1.2}
+.vb .g{font-weight:400;color:var(--muted)}
+.vl{display:flex;gap:6px;margin-top:4px}.vl div{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{font-weight:500;color:var(--muted);padding:4px;text-align:center}
+td{padding:14px 4px;text-align:center}td.rl{text-align:left;font-weight:500;padding-left:2px}
+.div{display:grid;grid-template-columns:minmax(80px,max-content) 1fr 1fr;gap:5px 0;align-items:center;font-size:13px}
+.div .l{color:var(--muted);text-align:right;padding-right:8px;white-space:nowrap}
+.div .h{display:flex;align-items:center;height:22px}
+.div .neg{justify-content:flex-end;border-right:1px solid var(--muted)}
+.div .bar{height:100%}.div .n{margin:0 5px;white-space:nowrap}
+.hd{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+.rg{position:relative;height:26px;margin:6px 0}
+.rg .bx{position:absolute;top:0;bottom:0;background:var(--dblue)}
+.rg .dt{position:absolute;top:50%;width:11px;height:11px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--gold)}
+.ax{position:relative;height:18px;font-size:11px;color:var(--muted)}.ax span{position:absolute;transform:translateX(-50%)}
+.note{max-width:1500px;margin:12px auto 0;color:var(--muted);font-size:12px;text-align:center}
+#tip{position:fixed;pointer-events:none;background:#222;color:#fff;padding:5px 8px;border-radius:4px;font-size:12px;display:none;z-index:9}
+</style></head><body>
+<h1>TELCO ACTIVATION EXECUTIVE DASHBOARD</h1>
+<div class="grid kpis" id="kpis"></div>
+<div class="grid r2">
+ <div class="card"><h2>Valid Activations By Quarter</h2><div class="b" id="c_q"></div></div>
+ <div class="card"><h2>Achievement vs Target <small style="color:var(--muted);font-size:12px">(target 12K / kuartal)</small></h2><div class="b" id="c_ach"></div></div>
+ <div class="card"><h2>Funnel</h2><div class="b" id="c_fun"></div></div>
+</div>
+<div class="grid r3">
+ <div class="card"><h2>Tipe Retailer Menurut Tier</h2><div class="b" id="c_tier"></div></div>
+ <div class="card"><h2>High-Risk Retailers by Distributor</h2><div class="b" id="c_risk"></div><div class="hd">Avg. High-Risk Rate</div></div>
+ <div class="card"><h2>Produktivitas Distributor</h2><div class="b" id="c_prod"></div><div class="hd">Valid per Retailer</div></div>
+</div>
+<div class="grid r4">
+ <div class="card"><h2>Uplift Campaign</h2><div class="b" id="c_up"></div></div>
+ <div class="card"><h2>Number of Valid Activations by Region</h2><div class="b" id="c_reg"></div><div class="hd">Valid Clean</div></div>
+ <div class="card"><h2>Q2 2020 Market Volatility by Region</h2><div class="b" id="c_vol"></div></div>
+</div>
+<div class="note">Sumber: telco_activations_clean, retailer_risk_scores, campaign_effectiveness · Valid Activations = valid_clean · SIM to Activation = activations ÷ SIM terjual · Rejection Rate = rejected ÷ activations</div>
+<div id="tip"></div>
+<script>
+const D=/*DATA*/null;
+const R=D.rows.map(r=>({q:r[0],reg:r[1],dist:r[2],ret:r[3],type:r[4],tier:r[5],cost:r[6],sim:r[7],act:r[8],rej:r[9],valid:r[10]}));
+const $=id=>document.getElementById(id);
+const f0=n=>Math.round(n).toLocaleString('id-ID');
+const f1=n=>n.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});
+const pc=(n,d=1)=>(n*100).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+const sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+function grp(k,fn){const m={};R.forEach(r=>{(m[r[k]]=m[r[k]]||[]).push(r)});return Object.entries(m).map(([key,a])=>({key,a,v:fn(a)}))}
+const tot={valid:sum(R,'valid'),sim:sum(R,'sim'),act:sum(R,'act'),rej:sum(R,'rej'),cost:sum(R,'cost')};
+const nRet=new Set(R.map(r=>r.ret)).size;
+// KPIs
+[['Valid Activations',f0(tot.valid)],['Active Retailers',nRet],['Rejection Rate',pc(tot.rej/tot.act)],['SIM To Activation',pc(tot.act/tot.sim)],['Campaign Spend','Rp'+f1(tot.cost/1e6)+' jt']]
+.forEach(([t,v])=>$('kpis').insertAdjacentHTML('beforeend',`<div class="card kpi"><h2>${t}</h2><div class="v">${v}</div></div>`));
+// horizontal bars
+function hbar(el,items,{color='var(--blue)',fmt=f0,max,ref,colorFn}={}){
+ max=max||Math.max(...items.map(i=>i.v));
+ el.innerHTML='<div class="hb">'+items.map(i=>`<div class="l">${i.k}</div><div class="t">${ref!=null?`<div class="ref" style="left:${ref/max*85}%"></div>`:''}<div class="bar" style="width:${Math.max(0,i.v)/max*85}%;background:${colorFn?colorFn(i):color}"></div><span class="n">${fmt(i.v)}</span></div>`).join('')+'</div>';
+}
+// quarters
+const Q=grp('quarter'===0?'':'q',a=>sum(a,'valid')).sort((a,b)=>a.key<b.key?-1:1);
+{const mx=Math.max(...Q.map(q=>q.v));
+ $('c_q').innerHTML='<div class="vb">'+Q.map((q,i)=>{const g=i?(q.v/Q[i-1].v-1):null;
+  return `<div class="c" title="${q.key}"><div class="n">${f0(q.v)}${g!=null?`<div class="g">${Math.round(g*100)}%</div>`:''}</div><div class="bar" style="height:${q.v/mx*75}%;background:${q.key==='2020-Q2'?'var(--orange)':'var(--blue)'}"></div></div>`}).join('')+'</div><div class="vl">'+Q.map(q=>`<div>${q.key}</div>`).join('')+'</div>';}
+// achievement
+{const T=12000,it=Q.filter(q=>q.key.startsWith('2020')).map(q=>({k:q.key,v:q.v,p:q.v/T}));
+ hbar($('c_ach'),it,{max:16000,ref:T,colorFn:i=>i.p<1?'var(--orange)':'var(--blue)',fmt:v=>pc(v/T)});}
+// funnel
+hbar($('c_fun'),[{k:'Sim Card Sold',v:tot.sim},{k:'Activations',v:tot.act},{k:'Valid Activations',v:tot.valid}],{color:'var(--dblue)'});
+// tier table
+{const tiers=[['A (top contributors)','A (Top)'],['B','B'],['C (long tail)','C (long tail)']];
+ const types=['Counter HP','Kampus/Sekolah Point','Kios Pulsa','Minimarket'];
+ const seen={};R.forEach(r=>seen[r.ret]=[r.type,r.tier]);
+ const cnt={};Object.values(seen).forEach(([t,ti])=>{cnt[t]=cnt[t]||{};cnt[t][ti]=(cnt[t][ti]||0)+1});
+ let h='<table><tr><th>Retailer Type</th>'+tiers.map(t=>`<th>${t[1]}</th>`).join('')+'</tr>';
+ types.forEach(t=>{const n=Object.values(cnt[t]||{}).reduce((a,b)=>a+b,0)||1;
+  h+=`<tr><td class="rl">${t}</td>`+tiers.map(([k])=>{const p=(cnt[t]?.[k]||0)/n;
+   return `<td style="background:rgba(26,63,143,${(.12+p*.88).toFixed(2)});color:${p>.35?'#fff':'var(--text)'}" title="${cnt[t]?.[k]||0} retailer">${pc(p,2)}</td>`}).join('')+'</tr>'});
+ $('c_tier').innerHTML=h+'</table>';}
+// risk
+{const m={};D.risk.forEach(([d,f])=>{(m[d]=m[d]||[]).push(f)});
+ const it=Object.entries(m).map(([k,a])=>({k,v:a.reduce((x,y)=>x+y,0)/a.length})).sort((a,b)=>b.v-a.v);
+ hbar($('c_risk'),it,{color:'var(--orange)',fmt:v=>Math.round(v*100)+'%',max:.5});}
+// productivity
+{const it=grp('dist',a=>sum(a,'valid')/new Set(a.map(x=>x.ret)).size).map(g=>({k:g.key,v:g.v})).sort((a,b)=>b.v-a.v);
+ hbar($('c_prod'),it,{fmt:f1});}
+// uplift
+{const mx=35;
+ $('c_up').innerHTML=D.camp.map(([n,u,lo,hi,c])=>`<div style="display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:8px;align-items:center"><div style="text-align:right;color:var(--muted);font-size:13px">${n}  (Rp${f1(c/1000)}rb)</div><div class="rg" title="Uplift ${u}% · CI ${lo}–${hi}%"><div class="bx" style="left:${lo/mx*100}%;width:${(hi-lo)/mx*100}%"></div><div class="dt" style="left:${u/mx*100}%"></div></div></div>`).join('')
+ +`<div style="display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:8px"><div></div><div class="ax">${[0,5,10,15,20,25,30,35].map(t=>`<span style="left:${t/mx*100}%">${t}</span>`).join('')}</div></div><div class="hd">Uplift (%) — titik = estimasi, batang = interval kepercayaan 95%</div>`;}
+// region
+{const it=grp('reg',a=>sum(a,'valid')).map(g=>({k:g.key,v:g.v})).sort((a,b)=>b.v-a.v);hbar($('c_reg'),it);}
+// volatility
+{const reg=grp('reg',a=>{const s=q=>sum(a.filter(x=>x.q===q),'valid');return[s('2020-Q2')/s('2020-Q1')-1,s('2020-Q3')/s('2020-Q1')-1]}).sort((a,b)=>a.key<b.key?-1:1);
+ const mx=Math.max(...reg.map(g=>Math.max(Math.abs(g.v[0]),g.v[1])));
+ $('c_vol').innerHTML='<div class="div"><div></div><div class="hd" style="margin:0">Drop Q2 %</div><div class="hd" style="margin:0">Recovery Q3 %</div>'+reg.map(g=>`<div class="l">${g.key}</div><div class="h neg"><span class="n">${pc(g.v[0])}</span><div class="bar" style="width:${Math.abs(g.v[0])/mx*60}%;background:var(--orange)"></div></div><div class="h"><div class="bar" style="width:${Math.max(0,g.v[1])/mx*60}%;background:var(--blue)"></div><span class="n">${pc(g.v[1])}</span></div>`).join('')+'</div>';}
+</script></body></html>

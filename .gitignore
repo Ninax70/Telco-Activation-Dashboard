@@ -1,0 +1,8 @@
+# data mentah tidak di-commit
+data/
+*.csv
+*.xlsx
+*.hyper
+.DS_Store
+venv/
+__pycache__/
